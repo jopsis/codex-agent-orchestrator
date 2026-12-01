@@ -53,9 +53,13 @@ $codex-agent-orchestrator Plan, implement and validate this task using the defau
 
 > $codex-agent-orchestrator Resume the task from [record path].
 
-Astra High plans, coordinates and decides acceptance. Sol Medium implements, documents and runs evals. The coordinator starts direct Sol Medium agents in parallel when their write scopes are independent. If the same reproducible implementation blocker survives one focused retry, Sol High takes over that scope. The coordinator combines the results and runs shared evals on the integrated candidate before review. Small or dependent work runs in order.
+### Workflow at a glance
 
-[Workflow diagram](skills/codex-agent-orchestrator/references/workflow.md) · [Model preferences](skills/codex-agent-orchestrator/references/preferences.md) · [Task record template](skills/codex-agent-orchestrator/references/task-record.md).
+![Astra High plans and reviews, Sol Medium agents work in parallel, and Sol High takes over the affected scope if a blocker persists.](docs/workflow-overview.en.png)
+
+The diagram shows two independent scopes. Small or dependent work runs in order. Sol Medium also documents the changes and runs evals. If a worker hits a blocker during implementation, it makes one focused retry before the coordinator considers escalation.
+
+[Detailed workflow](skills/codex-agent-orchestrator/references/workflow.md) · [Model preferences](skills/codex-agent-orchestrator/references/preferences.md) · [Task record template](skills/codex-agent-orchestrator/references/task-record.md).
 
 ## Update and keep preferences
 

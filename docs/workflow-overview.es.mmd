@@ -1,0 +1,27 @@
+flowchart TD
+    Plan["Astra High<br/>Planifica y reparte"]
+    A["Sol Medium<br/>Ámbito A"]
+    B["Sol Medium<br/>Ámbito B"]
+    Merge["Integra los resultados<br/>Ejecuta las evals comunes"]
+    Review["Astra High<br/>Revisa el resultado"]
+    Done(["Entrega"])
+    Retry["Mismo responsable<br/>Un intento de corrección"]
+    Escalate["Sol High<br/>Asume solo ese ámbito"]
+    Blocked(["Comunica el bloqueo"])
+
+    Plan -->|En paralelo| A & B
+    A & B --> Merge
+    Merge --> Review
+    Review -->|Aceptado| Done
+    Review -->|Hallazgo| Retry
+    Retry -.->|Resuelto| Merge
+    Retry -->|Persiste el bloqueo| Escalate
+    Escalate -.->|Resuelto| Merge
+    Escalate -->|Sigue bloqueado| Blocked
+
+    classDef lead fill:#eee9f8,stroke:#9b88c9,color:#28213d
+    classDef worker fill:#e7f2f7,stroke:#74a1b3,color:#183745
+    classDef escalation fill:#fbefdb,stroke:#bc8b44,color:#452d0d
+    class Plan,Review lead
+    class A,B,Retry worker
+    class Escalate escalation

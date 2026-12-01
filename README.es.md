@@ -53,9 +53,13 @@ $codex-agent-orchestrator Planifica, implementa y valida esta tarea con el repar
 
 > $codex-agent-orchestrator Retoma la tarea desde [ruta del registro].
 
-Astra High planifica, coordina y decide la aceptación. Sol Medium implementa, documenta y ejecuta las evals. El coordinador lanza agentes directos Sol Medium en paralelo cuando sus alcances de escritura son independientes. Si el mismo bloqueo de implementación se puede reproducir tras un intento de corrección, Sol High asume ese ámbito. El coordinador reúne los resultados y ejecuta las evals comunes sobre el candidato integrado antes de la revisión. El trabajo pequeño o con dependencias se ejecuta en orden.
+### El flujo de un vistazo
 
-[Diagrama del flujo](skills/codex-agent-orchestrator/references/workflow.es.md) · [Preferencias de modelo](skills/codex-agent-orchestrator/references/preferences.es.md) · [Plantilla del registro](skills/codex-agent-orchestrator/references/task-record.es.md).
+![Astra High planifica y revisa, Sol Medium trabaja en paralelo y Sol High asume el ámbito afectado si el bloqueo persiste.](docs/workflow-overview.es.png)
+
+El diagrama muestra dos ámbitos independientes. El trabajo pequeño o con dependencias se ejecuta en orden. Sol Medium también documenta los cambios y ejecuta las evals. Si un agente se bloquea durante la implementación, hace un intento de corrección antes de que el coordinador valore la escalada.
+
+[Flujo detallado](skills/codex-agent-orchestrator/references/workflow.es.md) · [Preferencias de modelo](skills/codex-agent-orchestrator/references/preferences.es.md) · [Plantilla del registro](skills/codex-agent-orchestrator/references/task-record.es.md).
 
 ## Actualización con las preferencias guardadas
 

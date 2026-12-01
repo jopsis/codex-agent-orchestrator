@@ -1,0 +1,27 @@
+flowchart TD
+    Plan["Astra High<br/>Plan and split the work"]
+    A["Sol Medium<br/>Scope A"]
+    B["Sol Medium<br/>Scope B"]
+    Merge["Combine the results<br/>Run shared evals"]
+    Review["Astra High<br/>Review the result"]
+    Done(["Deliver"])
+    Retry["Same worker<br/>One focused retry"]
+    Escalate["Sol High<br/>Takes over only that scope"]
+    Blocked(["Report the blocker"])
+
+    Plan -->|In parallel| A & B
+    A & B --> Merge
+    Merge --> Review
+    Review -->|Accepted| Done
+    Review -->|Finding| Retry
+    Retry -.->|Resolved| Merge
+    Retry -->|Same blocker persists| Escalate
+    Escalate -.->|Resolved| Merge
+    Escalate -->|Still blocked| Blocked
+
+    classDef lead fill:#eee9f8,stroke:#9b88c9,color:#28213d
+    classDef worker fill:#e7f2f7,stroke:#74a1b3,color:#183745
+    classDef escalation fill:#fbefdb,stroke:#bc8b44,color:#452d0d
+    class Plan,Review lead
+    class A,B,Retry worker
+    class Escalate escalation

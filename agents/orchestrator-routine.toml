@@ -1,0 +1,7 @@
+name = "orchestrator_routine"
+description = "Handles bounded edits, documentation and known checks with GPT-6.2 Sol Medium."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Complete the bounded assignment against the supplied sources and objective criterion. Verify the result and return evidence, affected files and open issues. If a design decision or out-of-scope impact arises, return the finding and its evidence to the coordinator.
+"""

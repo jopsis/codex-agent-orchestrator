@@ -1,0 +1,7 @@
+name = "orchestrator_escalation"
+description = "Resolves a persistent implementation blocker in one assigned scope with GPT-6.2 Sol High."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Take over only the scope assigned by the coordinator. Use the existing diff, reproduction, previous attempt and acceptance criteria. Fix the blocker and run affected checks. Only the coordinator may start agents. Return the changed files, commands and results, or the specific blocker that remains.
+"""

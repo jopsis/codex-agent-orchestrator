@@ -10,6 +10,14 @@ A Codex skill for routing work by complexity, defining regressions before implem
 
 Use Codex with subagents enabled and Python 3.8 or later. Each assigned model and reasoning effort must be available in your Codex client. [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents).
 
+### Ask Codex to install
+
+```text
+Install Codex Agent Orchestrator 1.5 from https://github.com/jopsis/codex-agent-orchestrator/releases/tag/v1.5. Download and extract the attached ZIP, run python3 install.py from the extracted folder, and verify the installation.
+```
+
+### Install manually
+
 Extract the versioned ZIP or clone the tagged source. [Download the 1.5 ZIP](https://github.com/jopsis/codex-agent-orchestrator/releases/download/v1.5/codex-agent-orchestrator-1.5.zip).
 
 ```sh
@@ -33,7 +41,13 @@ Select **GPT-6.2 Astra** with **High** reasoning in Codex for the main chat. The
 codex -m gpt-6.2-astra -c 'model_reasoning_effort="high"'
 ```
 
-> $codex-agent-orchestrator Plan, implement and validate this task.
+Copy the prompt below and replace the placeholder with your task. It uses the installed skill's defaults for this task and keeps your saved preferences.
+
+```text
+$codex-agent-orchestrator Plan, implement and validate this task using the default routing.
+
+[Describe the task]
+```
 
 > $codex-agent-orchestrator Save Sol 6.2 Ultra for planning and review.
 
@@ -45,6 +59,14 @@ Astra High plans, coordinates and decides acceptance. Sol Medium implements, doc
 
 ## Update and keep preferences
 
+### Ask Codex to update
+
+```text
+Update Codex Agent Orchestrator to 1.5 from https://github.com/jopsis/codex-agent-orchestrator/releases/tag/v1.5. Run the installer from the release ZIP and verify that my preferences, custom profiles and task records are preserved.
+```
+
+### Update manually
+
 For a ZIP installation, extract the newer versioned ZIP and run `install.py` from it. For a Git installation, fetch tags, switch to the release tag you want and run the same installer. This example selects 1.5.
 
 ```sh
@@ -53,6 +75,6 @@ git switch --detach v1.5
 python3 install.py
 ```
 
-The installer replaces the managed skill directory, updates unchanged stock profiles from earlier versions, and preserves customized profiles. Save any edits you made directly inside the skill directory before updating. Personal model preferences take precedence over the release defaults. To use the 1.5 defaults, ask the skill to reset the relevant phase preferences. Task records stay in your workspace. [Preference paths and commands](skills/codex-agent-orchestrator/references/preferences.md).
+The installer replaces the managed skill directory, updates unchanged stock profiles from earlier versions, and preserves customized profiles. Save any edits you made directly inside the skill directory before updating. Personal model preferences take precedence over the release defaults. To restore defaults for future tasks, ask the skill to reset the relevant phase preferences. Task records stay in your workspace. [Preference paths and commands](skills/codex-agent-orchestrator/references/preferences.md).
 
 [MIT license](LICENSE).

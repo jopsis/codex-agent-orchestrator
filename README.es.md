@@ -10,6 +10,14 @@ Skill de Codex que reparte el trabajo según la complejidad, define las regresio
 
 Usa Codex con subagentes habilitados y Python 3.8 o posterior. El modelo y el esfuerzo de cada fase deben estar disponibles en tu cliente de Codex. [Subagentes en Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents).
 
+### Instalar con Codex
+
+```text
+Instala Codex Agent Orchestrator 1.5 desde https://github.com/jopsis/codex-agent-orchestrator/releases/tag/v1.5. Descarga y descomprime el ZIP adjunto, ejecuta python3 install.py en la carpeta extraída y verifica la instalación.
+```
+
+### Instalación manual
+
 Descomprime el ZIP de la versión o clona la etiqueta. [Descargar el ZIP de la 1.5](https://github.com/jopsis/codex-agent-orchestrator/releases/download/v1.5/codex-agent-orchestrator-1.5.zip).
 
 ```sh
@@ -33,7 +41,13 @@ Selecciona **GPT-6.2 Astra** con razonamiento **High** para el chat principal en
 codex -m gpt-6.2-astra -c 'model_reasoning_effort="high"'
 ```
 
-> $codex-agent-orchestrator Planifica, implementa y valida esta tarea.
+Copia el prompt y sustituye el marcador por tu tarea. Aplica el reparto por defecto de la skill instalada solo para esta tarea y conserva tus preferencias guardadas.
+
+```text
+$codex-agent-orchestrator Planifica, implementa y valida esta tarea con el reparto por defecto.
+
+[Describe la tarea]
+```
 
 > $codex-agent-orchestrator Guarda Sol 6.2 Ultra para planificación y revisión.
 
@@ -45,6 +59,14 @@ Astra High planifica, coordina y decide la aceptación. Sol Medium implementa, d
 
 ## Actualización con las preferencias guardadas
 
+### Actualizar con Codex
+
+```text
+Actualiza Codex Agent Orchestrator a la 1.5 desde https://github.com/jopsis/codex-agent-orchestrator/releases/tag/v1.5. Ejecuta el instalador del ZIP y verifica que se conservan mis preferencias, perfiles personalizados y registros de tareas.
+```
+
+### Actualización manual
+
 Para una instalación desde ZIP, extrae el ZIP de la versión nueva y ejecuta `install.py` desde ahí. Si instalaste desde Git, descarga las etiquetas, cambia a la versión que quieras y ejecuta el mismo instalador. Este ejemplo selecciona la 1.5.
 
 ```sh
@@ -53,6 +75,6 @@ git switch --detach v1.5
 python3 install.py
 ```
 
-El instalador sustituye la carpeta de la skill, actualiza los perfiles de fábrica intactos de versiones anteriores y conserva los perfiles personalizados. Guarda una copia de cualquier edición que hayas hecho dentro de esa carpeta antes de actualizar. Las preferencias personales tienen prioridad sobre los valores de la versión. Para aplicar los valores de la 1.5, pide a la skill que restablezca las preferencias de las fases correspondientes. Los registros quedan en tu espacio de trabajo. [Rutas y comandos de preferencias](skills/codex-agent-orchestrator/references/preferences.es.md).
+El instalador sustituye la carpeta de la skill, actualiza los perfiles de fábrica intactos de versiones anteriores y conserva los perfiles personalizados. Guarda una copia de cualquier edición que hayas hecho dentro de esa carpeta antes de actualizar. Las preferencias personales tienen prioridad sobre los valores de la versión. Para restaurar el reparto por defecto en tareas futuras, pide a la skill que restablezca las preferencias de las fases correspondientes. Los registros quedan en tu espacio de trabajo. [Rutas y comandos de preferencias](skills/codex-agent-orchestrator/references/preferences.es.md).
 
 [Licencia MIT](LICENSE).
